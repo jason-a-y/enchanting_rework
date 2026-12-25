@@ -1,5 +1,6 @@
 package net.cree_per_.enchanting_rework.datagen;
 
+import net.cree_per_.enchanting_rework.block.ModBlocks;
 import net.cree_per_.enchanting_rework.datagen.recipe.EnchantmentRecipeBuilder;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -16,6 +17,8 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Blocks;
+
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -29,20 +32,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(recipes, advancements) {
             @Override
             public void buildRecipes() {
-                shaped(RecipeCategory.TOOLS, Items.TRIDENT)
-                        .define('H', Items.HEART_OF_THE_SEA)
-                        .define('S', Items.PRISMARINE_SHARD)
-                        .define('C', Items.PRISMARINE_CRYSTALS)
-                        .pattern(" CC")
-                        .pattern(" HC")
-                        .pattern("S  ")
-                        .unlockedBy("has_heart_of_the_sea", this.has(Items.HEART_OF_THE_SEA))
-                        .save(this.output);
-
-                oreSmelting(List.of(Items.ROTTEN_FLESH), RecipeCategory.MISC, CookingBookCategory.MISC, Items.LEATHER, 0.35f, 200, "rotten_flesh");
-                oreSmelting(List.of(Items.GILDED_BLACKSTONE), RecipeCategory.MISC, CookingBookCategory.BLOCKS, Items.GOLD_INGOT, 1.0f, 200, "gold_ingot");
-                oreBlasting(List.of(Items.GILDED_BLACKSTONE), RecipeCategory.MISC, CookingBookCategory.BLOCKS, Items.GOLD_INGOT, 1.0f, 100, "gold_ingot");
-
                 HolderLookup.RegistryLookup<Enchantment> lookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
 
                 build(lookup, Items.PRISMARINE_CRYSTALS, List.of(2), List.of(1), Enchantments.AQUA_AFFINITY, List.of(1));

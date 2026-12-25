@@ -7,8 +7,8 @@ import net.minecraft.tags.BlockTags;
 import net.cree_per_.enchanting_rework.block.ModBlocks;
 import java.util.concurrent.CompletableFuture;
 
-public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
-    public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
+    public ModBlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -16,5 +16,8 @@ public class ModBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ModBlocks.getBlockResourceKey(ModBlocks.NEW_ENCHANTING_TABLE));
+        tag(BlockTags.INCORRECT_FOR_GOLD_TOOL)
+                .addOptionalTag(BlockTags.NEEDS_DIAMOND_TOOL)
+                .setReplace(true);
     }
 }

@@ -12,6 +12,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -42,7 +43,7 @@ public class ModBlocks {
 
     public static void registerModBlocks(){
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(output -> {
-            output.accept(ModBlocks.NEW_ENCHANTING_TABLE);
+            output.insertAfter(Blocks.ENCHANTING_TABLE, ModBlocks.NEW_ENCHANTING_TABLE);
         });
     }
 

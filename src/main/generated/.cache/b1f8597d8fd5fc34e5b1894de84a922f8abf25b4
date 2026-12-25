@@ -1,2 +1,4 @@
 // 26.3	-999999999-01-01T00:00:00	Enchanting Rework/Block Loot Tables
 994d73a3fc0154b75e57b7dbae91da92c744a117 data/enchanting_rework/loot_table/blocks/new_enchanting_table.json
+7a5aaf5361b417cbc84eeded2d4513b1b1993db2 data/minecraft/loot_table/blocks/deepslate_lapis_ore.json
+7c561e17d84e1e2c7430d3d2532d24f49b56a070 data/minecraft/loot_table/blocks/lapis_ore.json
